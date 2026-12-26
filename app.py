@@ -69,6 +69,17 @@ Weiter unten: drei **🔬 Experimente**, **🚧 Wo die Annahmen enden** und der 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/um-den-anderen-herum-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+In einem kleinen Lager schiebt unser Stapler Paletten auf ihre Stellplätze, während ein zweiter Stapler nach seiner eigenen Regel fährt. Lenken können wir ihn nicht. Der Planer nimmt deshalb etwas über ihn an: Er bleibe stehen, oder er fahre geradeaus weiter. Nach jedem Schritt schaut er nach, wo der andere wirklich ist, und plant neu. Zum Vergleich läuft ein Planer, der die Regel des anderen kennt. Der Abstand zwischen beiden ist der Preis der Annahme. Die Demo zeigt ihn an ausgedachten Lagern und sagt auch, wo der einfache Planer in eine Sackgasse gerät.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/um-den-anderen-herum-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 daten = _daten()
 auswertung = daten["auswertung"]
 wp, wa = auswertung["P"]["warten"], auswertung["A"]["warten"]
@@ -173,6 +184,23 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/um-den-anderen-herum-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind das Lager, die Lage (Paletten, unser Feld, sein Feld) und die Verhaltensregel des anderen. Gesucht ist in jedem Schritt ein Zug, nach dem alle Paletten in möglichst wenigen Zügen auf den Stellplätzen stehen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x = (c, r, s)$ | Lage: Paletten $c$, unser Feld $r$, sein Feld $s$ (beobachtbar) |
+| $m$ | verborgener Zustand des anderen: Richtung bzw. Auftrag, Takt |
+| $a$ | unser Zug: oben, unten, links, rechts oder warten |
+| $f(x, m, a)$ | Folgelage und Folgezustand: erst unser Zug, dann seine Regel |
+| $d(x, m)$ | kleinste Zahl von Zügen bis gelöst bei bekannter Regel |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/um-den-anderen-herum-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind das Lager, die Lage (Paletten, unser Feld, sein Feld) und die Verhaltensregel des anderen. Gesucht ist in jedem Schritt

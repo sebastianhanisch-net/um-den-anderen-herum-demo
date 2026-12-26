@@ -37,7 +37,7 @@ def test_drei_experimente_und_die_abschnitte():
     at = _app()
     texte = [s.value for s in at.subheader]
     assert [t[:1] for t in texte] == ["🔬", "🔬", "🔬", "🚧"]
-    assert [e.label for e in at.expander] == ["So funktioniert Um den anderen herum planen", "📐 Mathematische Formulierung"]
+    assert [e.label for e in at.expander] == ["💬 In einfachen Worten", "So funktioniert Um den anderen herum planen", "📐 Mathematische Formulierung"]
     assert len(at.metric) == 3
 
 
